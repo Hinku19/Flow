@@ -3794,9 +3794,15 @@ app.post(
             const usuarioSolicitante =
                 await obtenerUsuarioSolicitante(req);
 
+            /*
+             * administrador, líder y operador pueden crear
+             * compromisos; en los tres casos los responsables
+             * deben ser de su mismo departamento y área (se
+             * valida más abajo).
+             */
             if (
                 !usuarioSolicitante ||
-                (usuarioSolicitante.rol !== "administrador" && usuarioSolicitante.rol !== "lider")
+                !["administrador", "lider", "operador"].includes(usuarioSolicitante.rol)
             ) {
 
                 return respuestaSinPermiso(res);

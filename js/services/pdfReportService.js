@@ -58,21 +58,48 @@ export async function generarHTMLReunionPDF(
 
     }
 
+    /*
+     * Un logo que no carga (archivo renombrado o borrado) no
+     * debe impedir que se genere y envíe el reporte: se omite
+     * la imagen y se sigue adelante.
+     */
+    async function cargarLogo(
+        ruta
+    ) {
+
+        try {
+
+            return await convertirImagenADataURL(
+                new URL(
+                    ruta,
+                    window.location.href
+                ).href
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "No se pudo cargar el logo del reporte:",
+                ruta,
+                error
+            );
+
+            return "";
+
+        }
+
+    }
+
+
     const logoSocoda =
-        await convertirImagenADataURL(
-            new URL(
-                "./assets/socoadalogo.png",
-                window.location.href
-            ).href
+        await cargarLogo(
+            "./assets/socoadalogo.png"
         );
 
 
     const logoFlow =
-        await convertirImagenADataURL(
-            new URL(
-                "./assets/flowlogo.png",
-                window.location.href
-            ).href
+        await cargarLogo(
+            "./assets/flowtext.png"
         );
 
 
@@ -1275,10 +1302,10 @@ export async function generarHTMLReunionPDF(
 
             <div class="logo">
 
-                <img
+                ${logoSocoda ? `<img
                     src="${logoSocoda}"
                     alt="SOCOADA"
-                >
+                >` : ""}
 
             </div>
 
@@ -1702,10 +1729,10 @@ export async function generarHTMLReunionPDF(
 
             <div class="footer__watermark">
 
-                <img
+                ${logoFlow ? `<img
                     src="${logoFlow}"
                     alt="FLOW"
-                >
+                >` : ""}
 
             </div>
 

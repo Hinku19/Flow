@@ -1087,11 +1087,14 @@ export function initCommitmentsView() {
 
 
     /* =====================================================
-       CREAR COMPROMISO (SOLO ADMINISTRADOR / LÍDER)
+       CREAR COMPROMISO (ADMINISTRADOR / LÍDER / OPERADOR)
        ---------------------------------------------------------
        Compromiso independiente: no pertenece a ninguna
-       reunión. El líder solo puede asignarlo a usuarios de su
-       misma área (el servidor lo valida también).
+       reunión. Solo puede asignarse a usuarios de la misma
+       área de quien lo crea (el servidor lo valida también).
+       Un operador solo ve los compromisos donde es
+       responsable: si no se incluye, el compromiso no le
+       aparecerá en su lista.
        ===================================================== */
 
     function puedeCrear() {
@@ -1101,7 +1104,8 @@ export function initCommitmentsView() {
 
         return (
             usuario?.rol === "administrador" ||
-            usuario?.rol === "lider"
+            usuario?.rol === "lider" ||
+            usuario?.rol === "operador"
         );
 
     }
